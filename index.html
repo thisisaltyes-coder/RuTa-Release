@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ruta</title>
+<style>
+  :root {
+    --bg: #f3f6f1;
+    --ink: #17261c;
+    --muted: #55655a;
+    --accent: #1f6f43;
+    --accent-ink: #ffffff;
+    --line: #cfd9d0;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #0f1a13;
+      --ink: #e8f0ea;
+      --muted: #9db0a2;
+      --accent: #4cc582;
+      --accent-ink: #08160e;
+      --line: #284033;
+    }
+  }
+  * { box-sizing: border-box; }
+  html, body { height: 100%; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+  }
+  main { width: 100%; max-width: 420px; }
+  h1 { font-size: 3rem; margin: 0 0 8px; letter-spacing: -0.02em; }
+  p { color: var(--muted); line-height: 1.5; margin: 0 0 24px; }
+  .btn {
+    display: block;
+    width: 100%;
+    padding: 16px;
+    border-radius: 12px;
+    font-size: 1.05rem;
+    font-weight: 600;
+    text-align: center;
+    text-decoration: none;
+    margin-bottom: 12px;
+  }
+  .btn:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
+  .primary { background: var(--accent); color: var(--accent-ink); }
+  .secondary { border: 2px solid var(--line); color: var(--ink); }
+  ol { margin: 24px 0 0; padding-left: 20px; color: var(--muted); line-height: 1.7; }
+  #status { min-height: 1.5em; font-size: 0.95rem; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Ruta</h1>
+  <p id="status">Opening Ruta…</p>
+
+  <a class="btn primary" id="download" href="https://github.com/thisisaltyes-coder/RuTa-Release/releases/latest/download/RuTa.apk">Download Ruta for Android</a>
+  <a class="btn secondary" id="open" href="ruta://">Open Ruta</a>
+
+  <ol>
+    <li>Tap <strong>Download Ruta for Android</strong>.</li>
+    <li>When the download finishes, tap the file.</li>
+    <li>If Android asks, allow installs from this browser, then tap <strong>Install</strong>.</li>
+    <li>Tap <strong>Open</strong>.</li>
+  </ol>
+</main>
+
+<script>
+  var status = document.getElementById("status");
+  var opened = false;
+
+  // If the app opens, this page goes to the background.
+  document.addEventListener("visibilitychange", function () {
+    if (document.hidden) opened = true;
+  });
+
+  // Try to open the app if it is already installed.
+  window.location.href = "ruta://";
+
+  // If the page is still visible after a moment, the app is probably not installed.
+  setTimeout(function () {
+    if (!opened) {
+      status.textContent = "Ruta didn’t open. Download it below, or tap Open Ruta if it’s already installed.";
+    }
+  }, 2000);
+</script>
+</body>
+</html>
